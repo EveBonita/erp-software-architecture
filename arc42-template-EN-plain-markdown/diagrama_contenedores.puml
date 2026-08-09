@@ -1,0 +1,34 @@
+@startuml diagrama_contendeores.puml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Diagrama de Contenedores - Sistema ERP
+
+Person(admin, "Administrador", "Administra y consulta la información del ERP.")
+Person(compras, "Gestor de Compras", "Gestiona compras y proveedores.")
+Person(inventario, "Gestor de Inventario", "Gestiona productos, stock y costos.")
+Person(empleado, "Empleado", "Realiza solicitudes y consulta información.")
+Person(financiero, "Gestor Financiero", "Gestiona facturación y procesos financieros.")
+
+System_Boundary(erp, "Sistema ERP") {
+
+    Container(web, "Aplicación Web", "React / JavaScript", "Interfaz web utilizada por los usuarios para acceder al ERP.")
+
+    Container(api, "API Monolítica", "Java / Spring Boot", "Gestiona la lógica de negocio de compras, facturación, inventario, activos, empleados y EIS.")
+
+    ContainerDb(db, "Base de Datos", "PostgreSQL", "Almacena la información de productos, proveedores, compras, facturas, empleados y demás procesos del ERP.")
+}
+
+System_Ext(contabilidad, "Sistema Contable Externo", "Sistema utilizado para procesos contables y financieros.")
+
+Rel(admin, web, "Utiliza", "HTTPS")
+Rel(compras, web, "Gestiona compras", "HTTPS")
+Rel(inventario, web, "Gestiona inventario", "HTTPS")
+Rel(empleado, web, "Realiza solicitudes", "HTTPS")
+Rel(financiero, web, "Gestiona facturación", "HTTPS")
+
+Rel(web, api, "Realiza solicitudes", "HTTPS/JSON")
+Rel(api, db, "Lee y escribe", "JDBC")
+Rel(api, contabilidad, "Envía información contable", "HTTPS/JSON")
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml diagrama_contexto.puml
+
+title Diagrama de Contexto - Sistema ERP
+
+actor "Administrador" as admin
+actor "Gestor de Compras" as compras
+actor "Gestor de Inventario" as inventario
+actor "Empleado" as empleado
+actor "Gestor Financiero" as financiero
+
+rectangle "Sistema ERP" as erp
+
+rectangle "Sistema Contable Externo" as contabilidad
+
+admin --> erp : Administra y consulta
+compras --> erp : Gestiona compras y proveedores
+inventario --> erp : Gestiona stock y costos
+empleado --> erp : Consulta información y realiza solicitudes
+financiero --> erp : Gestiona facturación y finanzas
+
+erp --> contabilidad : Envía información contable y financiera
+
+@enduml

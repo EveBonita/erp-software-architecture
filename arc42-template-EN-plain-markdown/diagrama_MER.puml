@@ -1,0 +1,63 @@
+@startuml diagrama_MER
+
+title Modelo Entidad-Relación - Módulo de Compras
+
+entity "Producto" as producto {
+    * id_producto : integer <<PK>>
+    --
+    nombre : varchar(100)
+    descripcion : text
+    unidad_medida : varchar(20)
+    stock_actual : integer
+}
+
+entity "Proveedor" as proveedor {
+    * id_proveedor : integer <<PK>>
+    --
+    razon_social : varchar(150)
+    contacto : varchar(100)
+    telefono : varchar(20)
+    correo : varchar(100)
+}
+
+entity "Producto_Proveedor" as producto_proveedor {
+    * id_producto : integer <<PK, FK>>
+    * id_proveedor : integer <<PK, FK>>
+    --
+    precio_unitario : decimal
+}
+
+entity "Compra" as compra {
+    * id_compra : integer <<PK>>
+    --
+    fecha : date
+    estado : varchar(30)
+    total : decimal
+}
+
+entity "Detalle_Compra" as detalle {
+    * id_detalle : integer <<PK>>
+    --
+    id_compra : integer <<FK>>
+    id_producto : integer <<FK>>
+    cantidad : integer
+    precio_unitario : decimal
+}
+
+entity "Empleado" as empleado {
+    * id_empleado : integer <<PK>>
+    --
+    nombre : varchar(100)
+    cargo : varchar(100)
+    correo : varchar(100)
+}
+
+proveedor "1" -- "0..*" producto_proveedor : ofrece
+producto "1" -- "0..*" producto_proveedor : pertenece
+
+empleado "1" -- "0..*" compra : realiza
+
+compra "1" -- "1..*" detalle : contiene
+producto "1" -- "0..*" detalle : incluido en
+
+@enduml

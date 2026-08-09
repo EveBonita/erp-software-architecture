@@ -1,0 +1,45 @@
+@startuml diagrama_secuencia
+
+title Diagrama de Secuencia - Registrar Nuevo Producto
+
+actor "Gestor de Inventario" as usuario
+participant "Aplicación Web" as web
+participant "API Monolítica" as api
+database "Base de Datos" as db
+
+usuario -> web : Ingresa datos del nuevo producto
+activate web
+
+usuario -> web : Hace clic en "Guardar"
+
+web -> api : POST /api/productos\n(datos del producto)
+activate api
+
+api -> api : Valida los datos
+
+alt Datos válidos
+
+    api -> db : INSERT INTO productos
+    activate db
+
+    db --> api : Producto creado con ID
+    deactivate db
+
+    api --> web : 201 Created
+    deactivate api
+
+    web --> usuario : Muestra mensaje de éxito
+    web --> usuario : Actualiza lista de productos
+
+else Datos inválidos
+
+    api --> web : 400 Bad Request
+    deactivate api
+
+    web --> usuario : Muestra mensaje de error
+
+end
+
+deactivate web
+
+@enduml
