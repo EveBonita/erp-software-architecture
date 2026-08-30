@@ -1,0 +1,2 @@
+import { Menu, Bell } from 'lucide-react';
+export default function Header({onMenu}){return <header className="header"><button className="menu-button" onClick={onMenu}><Menu/></button><div className="breadcrumbs">Módulo de Compras <span>/</span> <strong>Gestión empresarial</strong></div><div className="header-actions"><button className="icon-button"><Bell size={19}/><i/></button><div className="avatar">AD</div><div className="user-info"><strong>Administrador</strong><span>Compras</span></div></div></header>}
