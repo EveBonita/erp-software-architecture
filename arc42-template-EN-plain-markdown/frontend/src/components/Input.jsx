@@ -1,0 +1,1 @@
+export default function Input({label,error,required,...props}){return <label className="field"><span>{label}{required&&<b>*</b>}</span><input {...props} className={error?'has-error':''}/>{error&&<small>{error}</small>}</label>}
