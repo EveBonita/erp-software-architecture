@@ -1,4 +1,4 @@
-# Taller de Arquitectura de Software - Sistema ERP
+git# Taller de Arquitectura de Software - Sistema ERP
 
 ## Descripción
 
@@ -72,13 +72,13 @@ Representa las principales entidades relacionadas con el proceso de compras.
 
 La documentación de arquitectura se encuentra organizada en los siguientes documentos:
 
-- [Introducción y objetivos](./01_introduction_and_goals.md)
-- [Restricciones de arquitectura](./02_architecture_constraints.md)
-- [Contexto del sistema](./03_system_scope_and_context.md)
-- [Vista de bloques de construcción](./05_building_block_view.md)
-- [Vista de ejecución](./06_runtime_view.md)
-- [Vista de despliegue](./07_deployment_view.md)
-- [Glosario](./10_glossary.md)
+- [Introducción y objetivos](./docs/arc42/01_introduction_and_goals.md)
+- [Restricciones de arquitectura](./docs/arc42/02_architecture_constraints.md)
+- [Contexto del sistema](./docs/arc42/03_system_scope_and_context.md)
+- [Vista de bloques de construcción](./docs/arc42/05_building_block_view.md)
+- [Vista de ejecución](./docs/arc42/06_runtime_view.md)
+- [Vista de despliegue](./docs/arc42/07_deployment_view.md)
+- [Glosario](./docs/arc42/10_glossary.md)
 
 ## Herramientas utilizadas
 
@@ -91,27 +91,52 @@ La documentación de arquitectura se encuentra organizada en los siguientes docu
 ## Estructura del repositorio
 
 ```text
-.
+arc42-template-EN-plain-markdown/
+├── README.md
+├── backend/
+│   ├── .env.example
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── public/
+│   ├── repositories/
+│   ├── routes/
+│   ├── services/
+│   └── README.md
+├── frontend/
+│   ├── .env.example
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── README.md
+├── database/
+│   └── database.sql
 ├── docs/
-│   └── images/
-│       ├── c1_context.png
-│       ├── c2_containers.png
-│       ├── diagrama_secuencia.png
-│       └── mer_compras.png
-│
+│   ├── arc42/
+│   │   ├── 01_introduction_and_goals.md
+│   │   ├── 02_architecture_constraints.md
+│   │   ├── 03_system_scope_and_context.md
+│   │   ├── 05_building_block_view.md
+│   │   ├── 06_runtime_view.md
+│   │   ├── 07_deployment_view.md
+│   │   ├── 10_glossary.md
+│   │   └── arc42-template-EN.md
+│   ├── diagrams/
+│   │   ├── diagrama_contexto.puml
+│   │   ├── diagrama_contenedores.puml
+│   │   ├── diagrama_MER.puml
+│   │   └── diagrama_secuencia.puml
+│   ├── images/
+│   │   ├── c1_context.png
+│   │   ├── c2_containers.png
+│   │   ├── diagrama_secuencia.png
+│   │   └── mer_compras.png
+│   └── arquitectura-erp-umb.md
 ├── images/
 │   └── arc42-logo.png
-│
-├── 01_introduction_and_goals.md
-├── 02_architecture_constraints.md
-├── 03_system_scope_and_context.md
-├── 05_building_block_view.md
-├── 06_runtime_view.md
-├── 07_deployment_view.md
-├── 10_glossary.md
-├── README.md
-│
-├── diagrama_contexto.puml
-├── diagrama_contenedores.puml
-├── diagrama_secuencia.puml
-└── diagrama_MER.puml
+├── tests/
+│   └── validation_test.php
+└── .git/
+```
